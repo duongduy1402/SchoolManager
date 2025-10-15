@@ -1,0 +1,28 @@
+﻿<Window x:Class="Banshee.StudentManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Banshee.StudentManager"
+        mc:Ignorable="d"
+        Title="The student list" Height="450" Width="800" Background="Black"  WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+    <Grid>
+
+        <Button x:Name="ViewButton" Content="View Detail" Margin="496,148,33,241" Foreground="Yellow"  Background="Green" FontWeight="ExtraBold" />
+        <Button x:Name="QuitButton" Content="Quit" Margin="496,284,33,105" Foreground="Yellow"  Background="Green" FontWeight="ExtraBold" Click="QuitButton_Click"/>
+        <Button x:Name="DeleteButton" Content="Delete" Margin="496,82,33,307" Foreground="Yellow"  Background="Green" FontWeight="ExtraBold" Click="DeleteButton_Click" />
+        <Button x:Name="LoadDataButton" Content="Load Data" Margin="496,217,33,171" Foreground="Yellow"  Background="Green" FontWeight="ExtraBold" Click="LoadDataButton_Click"/>
+        
+        <!--ta tự độ tên cột cho lưới/table thay vì để tự generate tên cột theo data đưa vào-->
+        <DataGrid x:Name="StudentListDataGrid" Margin="0,82,329,105" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Mã SV" Width="50" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="tên SV" Width="50" Binding="{Binding Name}" />
+                <DataGridTextColumn Header="Năm sinh" Width="70" Binding="{Binding Yob}" />
+                <DataGridTextColumn Header="ĐiểmTB" Width="70" Binding="{Binding Gpa}" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+
+    </Grid>
+</Window>

@@ -1,0 +1,30 @@
+﻿<Application x:Class="Banshee.StudentManager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Banshee.StudentManager"
+             StartupUri="LoginWindow.xaml">
+    <Application.Resources>
+         <!-- trong chỗ này ta khai báo các CSS, apply cho hàng loạt TextBox, Button,... bất cứ component, thành phần nào bạn muốn đồng nhất style 
+           CSS: CASCADE STYLE SHEET: ĐỔ DOMINO HÀNG LOẠT -->
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Red"/>
+        </Style>
+        
+        <!--STYLE CHUẨN CHO NÚT BẤM, KO NÓI J CẢ, CỨ VẼ NÚT BẤM LÀ XÀI STYLE NÀY, ÁP DỤNG GIỐNG NHAU CHO TEXTBOX, LABEL,...-->
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Yellow"/>
+            <Setter Property="Background" Value="Red"/>
+        </Style>
+
+        <Style x:Key="BlackButton" TargetType="Button">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="Yellow"/>
+            <Setter Property="Background" Value="#5CB0C1"/>
+        </Style>
+    </Application.Resources>
+</Application>
