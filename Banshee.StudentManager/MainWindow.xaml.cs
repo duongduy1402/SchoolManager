@@ -104,19 +104,29 @@ namespace Banshee.StudentManager
             // bắt 1 dòng cần xóa bẩn chất đó là 1 student, ta sẽ móc vào Student này qua biến Student, tham chiếu
             // ép kiểu dòng đc chọn thành 1 Student, toán tử AS
             Student? selected = StudentListDataGrid.SelectedItem as Student;
-            if(selected != null)
+            if(selected == null)
             {
                 MessageBox.Show("Please select a row before deleting", "Select one", MessageBoxButton.OK, MessageBoxImage.Error);
                 return; //ko làm j cả, chửi nếu ko chọn dòng mà bấm nút xóa
             }
-            MessageBox.Show("Bạn đã chọn dòng để xóa" + selected.ToString());
+            MessageBox.Show("You want to delete this row: " + selected.ToString());
 
             // are u sure 
             MessageBoxResult answer = MessageBox.Show("Are u sure?", "Confirm?", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (answer == MessageBoxResulot.No)
+            if (answer == MessageBoxResult.No)
             {
                 return;
             }
+
+            // Xóa student khỏi danh sách và cập nhật DataGrid
+            var students = StudentListDataGrid.ItemsSource as List<Student>;
+            if (students != null)
+            {
+                students.Remove(selected);
+                StudentListDataGrid.ItemsSource = null;
+                StudentListDataGrid.ItemsSource = students;
+            
         }
+    }
     }
 }
